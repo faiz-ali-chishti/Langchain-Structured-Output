@@ -1,4 +1,10 @@
-from langchain_huggingface import ChatHuggingFace, HuggingFaceEndpoint
+try:
+    from langchain_huggingface import ChatHuggingFace, HuggingFaceEndpoint
+except ModuleNotFoundError as exc:
+    raise SystemExit(
+        "Missing dependency 'langchain-huggingface'. Install it with: pip install -r requirements.txt"
+    ) from exc
+
 from dotenv import load_dotenv
 from typing import TypedDict, Annotated, Optional, Literal
 
